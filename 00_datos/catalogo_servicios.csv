@@ -1,0 +1,49 @@
+﻿id_servicio,categoria,nombre_servicio,descripcion_tecnica,unidad_medida,costo_estimado,precio_base,tiempo_entrega_dias
+1,Impresión Publicitaria,Banner y Gigantografías en Lona Frontlit (m2),Lona frontlight 13oz brillante con ojalillos y termosellado perimetral,m2,12.00,25.00,1
+2,Impresión Publicitaria,Lonas Publicitarias y Backings para Prensa,Lona 15oz mate antirreflejo para estructura desmontable de conferencia,m2,85.00,180.00,2
+3,Impresión Publicitaria,Roll Up Publicitario con Estructura de Aluminio,Estructura retráctil 85x200cm con banner de alta resolución 1440 DPI,unidad,45.00,95.00,1
+4,Impresión Publicitaria,Impresión en Vinil Adhesivo Brillante/Mate (m2),Vinil polimérico para superficies planas con protección UV,m2,16.00,35.00,1
+5,Impresión Publicitaria,Stickers Publicitarios Troquelados,Pliego de vinil adhesivo 1x1m con corte troquelado digital computarizado,pliego,20.00,45.00,2
+6,Impresión Publicitaria,Vinil Microperforado para Ventanas y Vehículos,Película perforada 60/40 para visibilidad unidireccional exterior,m2,22.00,42.00,2
+7,Impresión Publicitaria,Vinil Arenado / Frost para Mamparas,Vinil traslúcido decorativo de privacidad para oficinas y mamparas,m2,25.00,50.00,2
+8,Impresión Publicitaria,Etiquetas Adhesivas Personalizadas en Rollo,Millar de etiquetas autoadhesivas troqueladas para envases comerciales,millar,55.00,120.00,3
+9,Impresión Publicitaria,Tarjetas de Presentación en Couché 350g,Millar en papel couché con plastificado mate y reserva UV sectorizada,millar,30.00,65.00,3
+10,Impresión Publicitaria,Brochures y Dípticos/Trípticos Publicitarios,Ciento de volantes publicitarios doblados en papel couché 150g a color,ciento,48.00,110.00,2
+11,Impresión Publicitaria,Credenciales y Fotochecks Corporativos en PVC,Tarjeta plástica termosellada con cinta lanyard y broche de seguridad,unidad,5.00,12.00,1
+12,Impresión Publicitaria,Catálogos Corporativos Anillados / Encolados,Ciento de catálogos de 12 páginas full color con acabado barnizado,ciento,210.00,450.00,5
+13,Impresión Publicitaria,Señaléticas Corporativas y de Seguridad en Celtex,Plancha rígida de PVC espumado celtex 3mm rotulada con vinil,unidad,12.00,28.00,2
+14,Impresión Publicitaria,Paneles Publicitarios con Bastidor Metálico,Bastidor en tubo cuadrado de fierro con lona tensada para fachada,unidad,140.00,320.00,4
+15,Impresión Publicitaria,Letreros Corpóreos con Iluminación LED,Letras en acrílico termoformado con módulos LED de alto brillo,unidad,380.00,850.00,7
+16,Producción Audiovisual,Video Corporativo e Institucional Full HD / 4K,"Rodaje en dos cámaras, iluminación, estabilizador y postproducción sonora",proyecto,550.00,1200.00,7
+17,Producción Audiovisual,Videos Promocionales y Spots Publicitarios,Comercial para TV y redes de 30 a 60 segundos con narrativa publicitaria,proyecto,380.00,850.00,5
+18,Producción Audiovisual,Pack de 5 Reels / TikToks para Redes Sociales,Grabación vertical en locación de cliente y edición ágil con subtítulos,pack,180.00,450.00,4
+19,Producción Audiovisual,Fotografía Profesional de Producto para E-commerce,Sesión de estudio con fondo blanco infinito y retoque fotográfico digital,sesion,140.00,350.00,3
+20,Producción Audiovisual,Sesión Fotográfica Empresarial y Retrato Corporativo,Cobertura para directorio ejecutivo y colaboradores en oficinas centrales,sesion,160.00,400.00,3
+21,Producción Audiovisual,Cobertura Audiovisual de Inauguraciones y Eventos,"Registro continuo de evento, entrevistas breves y clip resumen destacado",evento,260.00,650.00,3
+22,Producción Audiovisual,Transmisión en Vivo Multicámara (Live Streaming),"Switching en vivo a 3 cámaras, audio balanceado y enlace satelital/fibra",evento,400.00,950.00,2
+23,Producción Audiovisual,Edición de Video y Postproducción Digital,"Montaje de material grabado, efectos de transición y sonorización básica",proyecto,110.00,300.00,3
+24,Producción Audiovisual,Motion Graphics y Animación Publicitaria 2D,Animación digital en After Effects de logotipos y elementos vectoriales,proyecto,200.00,500.00,4
+25,Producción Audiovisual,Colorización y Tratamiento de Color (Color Grading),Corrección tonal cinematográfica en DaVinci Resolve para piezas audiovisuales,proyecto,100.00,280.00,2
+26,Producción Audiovisual,Grabación Aérea con Dron 4K Profesional,Tomas aéreas con operador certificado y dron DJI con estabilización gimbal,sesion,150.00,380.00,2
+27,Diseño Gráfico,Diseño de Logotipo y Naming Comercial,"Creación de propuesta conceptual de marca, variantes de color y tipografía",proyecto,120.00,400.00,5
+28,Diseño Gráfico,Manual de Marca e Identidad Visual Completa,"Guía de estilo corporativo, retícula, paleta cromática y aplicaciones",proyecto,320.00,900.00,10
+29,Diseño Gráfico,Diseño de Papelería Corporativa,"Diseño para hojas membretadas, sobres oficiales, tarjetas y folders",proyecto,70.00,220.00,3
+30,Diseño Gráfico,Diseño Publicitario para Flyers y Folletos,Maquetación creativa orientada a ventas para impresión o distribución digital,unidad,35.00,120.00,2
+31,Diseño Gráfico,Diseño de Banners y Arte para Campañas Publicitarias,Diseño en alta resolución adaptado a formatos de gigantografía exterior,unidad,45.00,150.00,2
+32,Diseño Gráfico,Pack Mensual de Piezas Gráficas para Redes (12 Posts),Diseño de contenido gráfico mensual para feed e historias de Instagram/Facebook,pack,210.00,600.00,7
+33,Diseño Gráfico,Diseño de Portadas y Cabeceras para Plataformas,"Adaptación de imagen corporativa a dimensiones de LinkedIn, YouTube y web",unidad,25.00,90.00,2
+34,Diseño Gráfico,Diseño y Maquetación de Catálogos / Revistas Digitales,Maquetación editorial profesional por pliegos en Adobe InDesign,pliego,80.00,250.00,5
+35,Diseño Gráfico,Diseño de Packaging y Empaques Personalizados,"Desarrollo de línea troquelada, diseño de etiquetas y renderizado 3D de caja",proyecto,160.00,480.00,6
+36,Diseño Gráfico,Renderizado de Mockups y Retoque Fotográfico,Montaje fotorrealista de productos publicitarios en entornos de simulación,unidad,50.00,180.00,2
+37,Merchandising,Llaveros Publicitarios en Acrílico / Metal,Ciento de llaveros con logotipo encapsulado o grabado láser de alta precisión,ciento,60.00,140.00,5
+38,Merchandising,Lanyards Personalizados con Porta Fotocheck,Ciento de cintas de poliéster satinado sublimadas full color con gancho mosquetón,ciento,75.00,180.00,4
+39,Merchandising,Pines Metálicos Resinados Publicitarios,Ciento de pines solaperos con gota de resina protectora cristalina,ciento,65.00,160.00,4
+40,Merchandising,Bolsas Ecológicas en Notex Estampadas,Ciento de bolsas de tela no tejida 80g con serigrafía a una o dos tintas,ciento,90.00,220.00,5
+41,Merchandising,Polos Publicitarios en Algodón con Estampado,Docena de polos jersey 30/1 peinado con estampado plastisol frontal y dorsal,docena,120.00,260.00,6
+42,Merchandising,Gorros y Gorras Bordadas Publicitarias,Docena de gorras dril con bordado computarizado 3D de alta densidad,docena,85.00,190.00,5
+43,Merchandising,Chalecos Institucionales con Cintas Reflectivas,Docena de chalecos de seguridad con cintas 3M y bordado corporativo,docena,220.00,480.00,7
+44,Merchandising,Lapiceros Publicitarios con Impresión Tampográfica,Ciento de bolígrafos plásticos con logotipo tampográfico en el cuerpo,ciento,35.00,85.00,3
+45,Merchandising,Agendas Corporativas Personalizadas en Biocuero,Ciento de agendas encuadernadas con bajorrelieve en cubierta y hojas personalizadas,ciento,850.00,1800.00,12
+46,Merchandising,Cuadernos Corporativos Anillados Doble Ring,Ciento de cuadernos tapa dura con laminado mate y hojas interiores membretadas,ciento,290.00,650.00,8
+47,Merchandising,Tazas Personalizadas de Cerámica / Mágicas,Docena de tazas de 11oz sublimadas con recubrimiento polímero brillante,docena,50.00,120.00,3
+48,Merchandising,Termos Metálicos Personalizados con Grabado Láser,Docena de termos de acero inoxidable doble pared con grabado permanente,docena,130.00,300.00,4
