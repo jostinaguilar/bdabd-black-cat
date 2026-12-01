@@ -44,3 +44,4 @@ Sistema integrado de base de datos transaccional segura, Business Intelligence (
    Ejecutar `solucion_03\scripts\mongodb.js` en MongoDB 9.0.4, correr `python solucion_03\scripts\benchmark_sqlserver_agregacion.py` y ejecutar `solucion_03\scripts\BlackCat_BigData_PySpark.ipynb` en WSL (`PySpark 4.3.0`) o Google Colab.
 
 [Presentación 🎯](https://canva.link/13bgqzh17ir68hp)
+[BK demo](https://comunidadupnedu-my.sharepoint.com/:u:/r/personal/n00412386_upn_pe/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fn00412386%5Fupn%5Fpe%2FDocuments%2Fbdabd%2FBDABD%5FBlackCatDB%5FFULL%2Ebak&parent=%2Fpersonal%2Fn00412386%5Fupn%5Fpe%2FDocuments%2Fbdabd&share=cQrSHkhG%2DHrPTJvwykkGH8HfEgUC%2DRRjmpBhsDNcPI%2DzCGRQwg)
