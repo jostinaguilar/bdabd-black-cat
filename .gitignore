@@ -427,7 +427,6 @@ FodyWeavers.xsd
 
 
 *.md
-*.pdf
 !README.md
 backups/
 *.bak

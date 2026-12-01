@@ -12,13 +12,13 @@ INSERT INTO dbo.etl_logs (nombre_paquete, paso_transformacion, estado, observaci
 VALUES ('PKG_ETL_BlackCat_DW', 'Carga completa dimensiones y fact_ventas_pedidos', 'EN_PROCESO', 'Inicio de ejecucion SSIS');
 
 -- [Al finalizar el paquete SSIS - DB: BDABD_BlackCatDW]
-UPDATE dbo.etl_log_ejecucion
+UPDATE dbo.etl_logs
 SET fecha_fin = SYSDATETIME(),
     filas_extraidas = ?,   -- Mapear variable User::RowsExtracted
     filas_cargadas  = ?,   -- Mapear variable User::RowsLoaded
     estado = 'COMPLETADO',
     observaciones = 'Carga incremental/completa finalizada sin errores'
-WHERE id_ejecucion = (SELECT MAX(id_ejecucion) FROM dbo.etl_log_ejecucion WHERE nombre_paquete = 'PKG_ETL_BlackCat_DW');
+WHERE id_ejecucion = (SELECT MAX(id_ejecucion) FROM dbo.etl_logs WHERE nombre_paquete = 'PKG_ETL_BlackCat_DW');
 GO
 
 

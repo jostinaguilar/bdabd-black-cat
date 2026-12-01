@@ -417,12 +417,12 @@ db.EspecificacionesDetalleCotizaciones.find(
 print("\n--- 2.2 Servicios que requieren instalación física en sitio ---");
 db.EspecificacionesDetalleCotizaciones.find(
   { "especificaciones.requiere_instalacion": true },
-  { 
-    "servicio": 1, 
-    "cliente": 1, 
+  {
+    "servicio": 1,
+    "cliente": 1,
     "altura": "$especificaciones.detalles_instalacion.altura_montaje_metros",
     "andamio": "$especificaciones.detalles_instalacion.requiere_andamio",
-    "_id": 0 
+    "_id": 0
   }
 );
 
@@ -454,25 +454,25 @@ db.EspecificacionesDetalleCotizaciones.aggregate([
 print("\n--- 3.1 Actualizando altura de montaje del detalle 1 ---");
 db.EspecificacionesDetalleCotizaciones.updateOne(
   { "id_detalle": 1 },
-  { 
-    $set: { 
+  {
+    $set: {
       "especificaciones.detalles_instalacion.altura_montaje_metros": 7.5,
       "especificaciones.detalles_instalacion.observaciones": "Se requiere grúa telescópica por cables aéreos",
       "fecha_modificacion": new Date()
-    } 
+    }
   }
 );
 
 // 3.2 Actualizar estado masivo: Agregar campo de control de calidad a los que están en edición
 db.EspecificacionesDetalleCotizaciones.updateMany(
   { "estado_produccion": "EN_EDICION" },
-  { 
-    $set: { 
+  {
+    $set: {
       "control_calidad": {
         "revisado_por": "Valeria Mendoza Solís",
         "conforme": true
       }
-    } 
+    }
   }
 );
 
