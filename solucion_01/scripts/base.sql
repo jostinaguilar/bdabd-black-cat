@@ -45,7 +45,10 @@ CREATE TABLE Servicios (
     IdServicio INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
     Nombre NVARCHAR(150) UNIQUE NOT NULL,
     IdCategoria INT NOT NULL,
+    UnidadMedida VARCHAR(50) NULL,
+    CostoEstimado DECIMAL(10,2) NULL,
     Precio DECIMAL(10,2) NOT NULL,
+    TiempoEntregaDias INT NULL,
     Activo BIT DEFAULT 1 NOT NULL,
 
     CONSTRAINT FK_Servicios_Categorias FOREIGN KEY (IdCategoria) REFERENCES Categorias (IdCategoria)

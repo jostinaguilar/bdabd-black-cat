@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.BDABD_BlackCatDB"
+  DTS:DTSID="{E8890AB5-1336-440D-AFF9-084E552D34D6}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=BDABD_BlackCatDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-ETL_SSIS-{E8890AB5-1336-440D-AFF9-084E552D34D6}localhost.BDABD_BlackCatDB;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

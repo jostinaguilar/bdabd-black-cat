@@ -1,24 +1,31 @@
 USE master
 GO
 
+-- =============================================================================
+-- SEGURIDAD: Parametro de contrasena inyectado en ejecucion (sin secretos en Git)
+-- Ejecutar con sqlcmd habilitando variable:
+--   sqlcmd -S localhost -C -v SQL_LOGIN_PASSWORD="<ContrasenaFuerte>" -i solucion_01\scripts\roles.sql
+-- O en SSMS activar: Query -> SQLCMD Mode y definir :setvar SQL_LOGIN_PASSWORD "..."
+-- =============================================================================
+
 -- 1. Creación de logins en el servidor (idempotente)
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'LoginAdmin')
-    CREATE LOGIN LoginAdmin WITH PASSWORD = 'Contrasena@123', CHECK_POLICY = ON;
+    CREATE LOGIN LoginAdmin WITH PASSWORD = '$(SQL_LOGIN_PASSWORD)', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'LoginDisenadorGrafico')
-    CREATE LOGIN LoginDisenadorGrafico WITH PASSWORD = 'Contrasena@123', CHECK_POLICY = ON;
+    CREATE LOGIN LoginDisenadorGrafico WITH PASSWORD = '$(SQL_LOGIN_PASSWORD)', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'LoginDisenadorAudiovisual')
-    CREATE LOGIN LoginDisenadorAudiovisual WITH PASSWORD = 'Contrasena@123', CHECK_POLICY = ON;
+    CREATE LOGIN LoginDisenadorAudiovisual WITH PASSWORD = '$(SQL_LOGIN_PASSWORD)', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'LoginInstalador')
-    CREATE LOGIN LoginInstalador WITH PASSWORD = 'Contrasena@123', CHECK_POLICY = ON;
+    CREATE LOGIN LoginInstalador WITH PASSWORD = '$(SQL_LOGIN_PASSWORD)', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'LoginAuditor')
-    CREATE LOGIN LoginAuditor WITH PASSWORD = 'Contrasena@123', CHECK_POLICY = ON;
+    CREATE LOGIN LoginAuditor WITH PASSWORD = '$(SQL_LOGIN_PASSWORD)', CHECK_POLICY = ON;
 
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = 'LoginAnalista')
-    CREATE LOGIN LoginAnalista WITH PASSWORD = 'Contrasena@123', CHECK_POLICY = ON;
+    CREATE LOGIN LoginAnalista WITH PASSWORD = '$(SQL_LOGIN_PASSWORD)', CHECK_POLICY = ON;
 GO
 
 

@@ -1,20 +1,58 @@
 # -*- coding: utf-8 -*-
 """
-Generador de Datos Masivos Sintéticos y Relacionados para Black Cat
-Genera scripts/poblar_datos_masivos.sql con 6,000 pedidos y ~40,000 registros relacionados.
-Fechas distribuidas desde hace 12 meses hasta el mes actual (Noviembre 2026 hacia atrás).
+Generador Complementario de Datos Masivos Sintéticos para Black Cat (Etapa 2: Solucion 2 / BI / Spark)
+Genera scripts/poblar_datos_masivos.sql con 6,000 pedidos complementarios (~40,000 registros)
+SIN eliminar los 1,252 pedidos reales del 2025 cargados desde data_pedidos_2025.csv.
+Fechas distribuidas entre Noviembre 2025 y Noviembre 2026 (anio comercial complementario).
 """
 
-import random
 from datetime import datetime, timedelta
+from pathlib import Path
+import random
+import mssql_python
+
+
+CONN_STR = (
+    "Server=localhost;"
+    "Database=BDABD_BlackCatDB;"
+    "Trusted_Connection=yes;"
+    "TrustServerCertificate=yes;"
+)
+
+
+def obtener_offsets_desde_bd() -> dict:
+    """Consulta los maximos IDs y DNI/RUC existentes en BDABD_BlackCatDB para anexar sin colisiones."""
+    with mssql_python.connect(CONN_STR) as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT DniRuc FROM Clientes;")
+            docs_existentes = {str(r[0]).strip() for r in cur.fetchall()}
+
+            offsets = {"docs_existentes": docs_existentes}
+            consultas = {
+                "cliente": "SELECT ISNULL(MAX(IdCliente), 0) FROM Clientes;",
+                "cotizacion": "SELECT ISNULL(MAX(IdCotizacion), 0) FROM Cotizaciones;",
+                "detalle": "SELECT ISNULL(MAX(IdDetalle), 0) FROM DetalleCotizaciones;",
+                "pedido": "SELECT ISNULL(MAX(IdPedido), 0) FROM Pedidos;",
+                "revision": "SELECT ISNULL(MAX(IdRevision), 0) FROM Revisiones;",
+                "tarea": "SELECT ISNULL(MAX(IdTarea), 0) FROM Tareas;",
+                "pago": "SELECT ISNULL(MAX(IdPago), 0) FROM Pagos;",
+                "recibo": "SELECT ISNULL(MAX(IdRecibo), 0) FROM Recibos;",
+                "comprobante": "SELECT ISNULL(MAX(IdComprobante), 0) FROM Comprobantes;",
+            }
+            for k, q in consultas.items():
+                cur.execute(q)
+                offsets[k] = int(cur.fetchone()[0])
+            return offsets
+
 
 def main():
     random.seed(42)
-    
+    offsets = obtener_offsets_desde_bd()
+
     # Fecha base actual (Noviembre 2026)
     base_date = datetime(2026, 11, 16, 12, 0, 0)
-    
-    print("Iniciando generación de datos sintéticos...")
+
+    print("Iniciando generacion de 6,000 pedidos complementarios (modo append sobre datos CSV 2025)...")
     
     # -------------------------------------------------------------------------
     # 1. CLIENTES (600 clientes: 40% Empresas, 60% Personas)
@@ -60,11 +98,12 @@ def main():
     ]
     
     clientes = []
-    # Test clients 1..4 already exist in DB. New clients start at ID 5.
-    ruc_set = set(['20601234567', '20509876543'])
-    dni_set = set(['45678912', '46789123'])
-    
-    for i in range(5, 605):
+    # Evitar colision con DNI/RUC ya existentes del CSV 2025 y test previos
+    ruc_set = {d for d in offsets["docs_existentes"] if len(d) == 11} | {'20601234567', '20509876543'}
+    dni_set = {d for d in offsets["docs_existentes"] if len(d) == 8} | {'45678912', '46789123'}
+    id_cliente_inicio = offsets["cliente"] + 1
+
+    for i in range(id_cliente_inicio, id_cliente_inicio + 600):
         es_empresa = (random.random() < 0.40)
         telefono = f"9{random.randint(70000000, 89999999)}"
         direccion = f"{random.choice(calles_cajamarca)} {random.randint(100, 1850)}, Cajamarca"
@@ -112,7 +151,7 @@ def main():
     print(f"Total Clientes generados: {len(clientes)}")
     
     # -------------------------------------------------------------------------
-    # 2. CATÁLOGO DE SERVICIOS (1 a 48)
+    # 2. CATÁLOGO DE SERVICIOS (1 a 52, alineado a tabla Servicios real)
     # -------------------------------------------------------------------------
     servicios_precios = {
         # Impresión (1..16)
@@ -122,8 +161,9 @@ def main():
         17: 1200.00, 18: 850.00, 19: 450.00, 20: 350.00, 21: 400.00, 22: 650.00, 23: 950.00, 24: 300.00, 25: 500.00, 26: 280.00,
         # Diseño (27..36)
         27: 400.00, 28: 900.00, 29: 220.00, 30: 120.00, 31: 150.00, 32: 600.00, 33: 90.00, 34: 250.00, 35: 480.00, 36: 180.00,
-        # Merchandising (37..48)
-        37: 140.00, 38: 180.00, 39: 160.00, 40: 220.00, 41: 260.00, 42: 190.00, 43: 480.00, 44: 550.00, 45: 85.00, 46: 1800.00, 47: 650.00, 48: 380.00
+        # Merchandising (37..52)
+        37: 140.00, 38: 180.00, 39: 160.00, 40: 220.00, 41: 260.00, 42: 190.00, 43: 480.00, 44: 550.00,
+        45: 85.00, 46: 1800.00, 47: 650.00, 48: 380.00, 49: 120.00, 50: 300.00, 51: 150.00, 52: 65.00
     }
     
     especificaciones_ejemplos = [
@@ -166,14 +206,14 @@ def main():
     recibos = []
     comprobantes = []
     
-    id_cotizacion_seq = 100
-    id_detalle_seq = 100
-    id_pedido_seq = 100
-    id_revision_seq = 100
-    id_tarea_seq = 100
-    id_pago_seq = 100
-    id_recibo_seq = 100
-    id_comprobante_seq = 100
+    id_cotizacion_seq = offsets["cotizacion"]
+    id_detalle_seq = offsets["detalle"]
+    id_pedido_seq = offsets["pedido"]
+    id_revision_seq = offsets["revision"]
+    id_tarea_seq = offsets["tarea"]
+    id_pago_seq = offsets["pago"]
+    id_recibo_seq = offsets["recibo"]
+    id_comprobante_seq = offsets["comprobante"]
     
     metodos_pago = ['Transferencia BCP', 'Transferencia BBVA', 'Yape', 'Plin', 'Efectivo']
     
@@ -531,17 +571,18 @@ def main():
     print(f"- Comprobantes: {len(comprobantes)}")
     
     # -------------------------------------------------------------------------
-    # 5. ESCRITURA EN ARCHIVO SQL POR LOTES
+    # 5. ESCRITURA EN ARCHIVO SQL POR LOTES (MODO COMPLEMENTARIO SIN BORRAR 2025)
     # -------------------------------------------------------------------------
-    sql_path = "scripts/poblar_datos_masivos.sql"
+    sql_path = Path(__file__).resolve().parent / "poblar_datos_masivos.sql"
     print(f"Escribiendo script SQL en {sql_path}...")
     
     with open(sql_path, "w", encoding="utf-8") as f:
         f.write("-- =============================================================================\n")
-        f.write("-- SCRIPT DE POBLACIÓN MASIVA DE DATOS OPERACIONALES: BLACK CAT\n")
+        f.write("-- SCRIPT DE POBLACIÓN COMPLEMENTARIA MASIVA DE DATOS: BLACK CAT (2025-2026)\n")
         f.write("-- Base de Datos: BDABD_BlackCatDB\n")
         f.write(f"-- Fecha de generación: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-        f.write(f"-- Volumen: 6,000 Pedidos, ~{len(cotizaciones)} Cotizaciones, ~{len(pagos)} Pagos, ~{len(tareas)} Tareas\n")
+        f.write(f"-- Volumen adicional: 6,000 Pedidos, ~{len(cotizaciones)} Cotizaciones, ~{len(pagos)} Pagos, ~{len(tareas)} Tareas\n")
+        f.write("-- Conserva los 1,252 pedidos reales del CSV 2025 ya cargados en Solucion 1.\n")
         f.write("-- =============================================================================\n\n")
         f.write("USE BDABD_BlackCatDB;\nGO\n\n")
         f.write("SET NOCOUNT ON;\nGO\n\n")
@@ -552,19 +593,6 @@ def main():
         f.write("ALTER TABLE Pedidos DISABLE TRIGGER ALL;\n")
         f.write("ALTER TABLE Pagos DISABLE TRIGGER ALL;\n")
         f.write("ALTER TABLE Tareas DISABLE TRIGGER ALL;\nGO\n\n")
-        
-        # Limpieza previa de tablas operacionales (conserva maestras: Roles, Usuarios, Categorías, Servicios)
-        f.write("-- 2. Limpieza de datos operacionales previos (respetando tablas maestras)\n")
-        f.write("DELETE FROM AuditoriaLogs;\n")
-        f.write("DELETE FROM Comprobantes;\n")
-        f.write("DELETE FROM Recibos;\n")
-        f.write("DELETE FROM Pagos;\n")
-        f.write("DELETE FROM Tareas;\n")
-        f.write("DELETE FROM Revisiones;\n")
-        f.write("DELETE FROM Pedidos;\n")
-        f.write("DELETE FROM DetalleCotizaciones;\n")
-        f.write("DELETE FROM Cotizaciones;\n")
-        f.write("DELETE FROM Clientes WHERE IdCliente > 4;\nGO\n\n")
         
         # Helper para escribir inserts en lotes
         def write_batches(table_name, columns, rows_data, format_row_fn, batch_size=800):

@@ -11,6 +11,64 @@ use BDABD_BlackCatDB;
 db.EspecificacionesDetalleCotizaciones.drop();
 
 // =============================================================================
+// 0. VALIDACIÓN DE ESQUEMA POLIMÓRFICO ($jsonSchema) - Cumplimiento RF-05
+// Garantiza estructura base obligatoria mientras 'especificaciones' permanece
+// abierta (polimórfica) para cada categoría creativa.
+// =============================================================================
+db.createCollection("EspecificacionesDetalleCotizaciones", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "id_detalle",
+        "id_cotizacion",
+        "id_pedido",
+        "id_servicio",
+        "categoria",
+        "servicio",
+        "cliente",
+        "especificaciones",
+        "estado_produccion",
+        "fecha_creacion"
+      ],
+      properties: {
+        id_detalle: { bsonType: ["int", "long", "double"] },
+        id_cotizacion: { bsonType: ["int", "long", "double"] },
+        id_pedido: { bsonType: ["int", "long", "double"] },
+        id_servicio: { bsonType: ["int", "long", "double"] },
+        categoria: {
+          enum: [
+            "Impresión Publicitaria",
+            "Producción Audiovisual",
+            "Diseño Gráfico",
+            "Merchandising"
+          ]
+        },
+        servicio: { bsonType: "string", minLength: 3 },
+        cliente: { bsonType: "string", minLength: 2 },
+        especificaciones: {
+          bsonType: "object",
+          minProperties: 1
+        },
+        estado_produccion: {
+          enum: [
+            "EN_COLA",
+            "EN_EDICION",
+            "EN_PRODUCCION",
+            "EN_MONTAJE",
+            "APROBADO",
+            "FINALIZADO"
+          ]
+        },
+        fecha_creacion: { bsonType: "date" }
+      }
+    }
+  },
+  validationLevel: "strict",
+  validationAction: "error"
+});
+
+// =============================================================================
 // 1. CREATE (Inserción de documentos semiestructurados heterogéneos)
 // =============================================================================
 
@@ -429,3 +487,17 @@ db.EspecificacionesDetalleCotizaciones.deleteOne({ "id_detalle": 4 });
 // Verificar conteo final en la colección
 print("\n--- Total de documentos finales en MongoDB ---");
 print("Documentos activos: " + db.EspecificacionesDetalleCotizaciones.countDocuments());
+
+// =============================================================================
+// 5. VALIDACIÓN NEGATIVA ($jsonSchema): Rechazo de documento sin especificaciones
+// =============================================================================
+print("\n--- 5. Prueba negativa de validacion $jsonSchema ---");
+try {
+  db.EspecificacionesDetalleCotizaciones.insertOne({
+    "id_detalle": 999,
+    "categoria": "Categoria Inexistente",
+    "especificaciones": {}
+  });
+} catch (err) {
+  print("Documento rechazado correctamente por $jsonSchema: " + err.message);
+}
